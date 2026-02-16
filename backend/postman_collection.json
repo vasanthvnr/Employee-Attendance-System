@@ -1,0 +1,43 @@
+{
+  "info": {
+    "_postman_id": "attendance-backend",
+    "name": "Attendance Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Bob Employee\",\n  \"email\": \"bob@example.com\",\n  \"password\": \"Password123\",\n  \"employeeId\": \"EMP001\",\n  \"department\": \"Engineering\"\n}" },
+        "url": { "raw": "http://localhost:5000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","register"] }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"bob@example.com\",\n  \"password\": \"Password123\"\n}" },
+        "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","login"] }
+      }
+    },
+    {
+      "name": "Get Me",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "http://localhost:5000/api/auth/me", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","me"] } }
+    },
+    {
+      "name": "Check In",
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "http://localhost:5000/api/attendance/checkin", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","attendance","checkin"] } }
+    },
+    {
+      "name": "Check Out",
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "http://localhost:5000/api/attendance/checkout", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","attendance","checkout"] } }
+    },
+    {
+      "name": "My History",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "http://localhost:5000/api/attendance/my-history", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","attendance","my-history"] } }
+    }
+  ]
+}
