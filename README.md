@@ -416,15 +416,15 @@ This populates MongoDB with sample users and attendance records.
 # Login
 curl -X POST http://localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"vasanth@company.com","password":"password"}'
+  -d '{"email":"bob@tap.com","password":"password123"}'
 
 # Response
 {
   "token": "eyJhbGciOiJIUzI1NiIs...",
   "user": {
     "_id": "...",
-    "name": "Vasanth",
-    "email": "vasanth@company.com",
+    "name": "Bob",
+    "email": "bob@tap.com",
     "role": "employee"
   }
 }
@@ -532,13 +532,13 @@ curl -X POST http://localhost:5000/api/attendance/check-in \
 Use these credentials to test the application:
 
 ### Employee Login
-- **Email:** `vasanth@company.com`
-- **Password:** `password` (or any password for demo)
+- **Email:** `bob@tap.com`
+- **Password:** `password123` 
 - **Role:** Employee
 
 ### Manager Login
-- **Email:** `suresh@company.com`
-- **Password:** `password` (or any password for demo)
+- **Email:** `vasanth.manager@tap.com`
+- **Password:** `password123`
 - **Role:** Manager
 
 Both demo accounts are created when you run `npm run seed` in the backend.
@@ -689,3 +689,4 @@ For issues, questions, or contributions, please refer to the project repository 
 
 **Last Updated:** February 2026  
 **Version:** 1.0.0
+
